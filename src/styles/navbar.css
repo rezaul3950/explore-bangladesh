@@ -4,14 +4,14 @@
 ================================= */
 
 .navbar {
-  position: fixed;
+  position: fixed !important;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
 
-  background: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent !important;
+  border-bottom: none !important;
 
   transition: background 0.35s ease,
               backdrop-filter 0.35s ease;
@@ -20,10 +20,12 @@
 /* Scroll Effect */
 
 .navbar.scrolled {
-  background: rgba(5, 35, 25, 0.15);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(5, 35, 25, 0.03) !important;
+
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+
+  border-bottom: none !important;
 }
 
 /* =================================
@@ -42,13 +44,16 @@
   justify-content: space-between;
   gap: 35px;
 
-  transition: min-height 0.35s ease;
+  transition: min-height 0.35s ease,
+              padding 0.35s ease;
 }
 
-/* Scroll করলে শুধু Navbar Height কমবে */
+/* Scroll Height */
 
 .navbar.scrolled .navbar-container {
-  min-height: 85px;
+  min-height: 75px !important;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 /* =================================
@@ -77,6 +82,9 @@
   display: block;
   object-fit: contain;
   flex-shrink: 0;
+
+  transition: width 0.35s ease,
+              height 0.35s ease;
 }
 
 .logo-text {
@@ -87,6 +95,8 @@
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.7px;
+
+  transition: font-size 0.35s ease;
 }
 
 .logo-text span {
@@ -96,6 +106,19 @@
 .logo-text strong {
   color: #f2bd45;
   font-weight: 700;
+}
+
+/* =================================
+   SCROLLED LOGO
+================================= */
+
+.navbar.scrolled .logo-image {
+  width: 75px;
+  height: 75px;
+}
+
+.navbar.scrolled .logo-text {
+  font-size: 27px;
 }
 
 /* =================================
@@ -116,7 +139,10 @@
   font-weight: 600;
   padding: 12px 0;
   white-space: nowrap;
-  transition: color 0.3s ease;
+
+  transition: color 0.3s ease,
+              font-size 0.35s ease,
+              padding 0.35s ease;
 }
 
 .nav-links a::after {
@@ -139,6 +165,13 @@
 .nav-links a:hover::after,
 .nav-links a.active-link::after {
   width: 100%;
+}
+
+/* Scrolled Navigation */
+
+.navbar.scrolled .nav-links a {
+  padding: 9px 0;
+  font-size: 16px;
 }
 
 /* =================================
@@ -165,6 +198,13 @@
   color: #ffffff;
   transform: translateY(-3px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Scrolled Button */
+
+.navbar.scrolled .nav-book-btn {
+  padding: 13px 24px;
+  font-size: 15px;
 }
 
 /* =================================
@@ -226,7 +266,8 @@
   }
 
   .navbar.scrolled .navbar-container {
-    min-height: 75px;
+    min-height: 75px !important;
+    padding: 0 22px;
   }
 
   .logo-image {
@@ -236,6 +277,15 @@
 
   .logo-text {
     font-size: 23px;
+  }
+
+  .navbar.scrolled .logo-image {
+    width: 65px;
+    height: 65px;
+  }
+
+  .navbar.scrolled .logo-text {
+    font-size: 21px;
   }
 
   .menu-toggle {
@@ -249,6 +299,11 @@
     margin-left: auto;
     padding: 12px 17px;
     font-size: 13px;
+  }
+
+  .navbar.scrolled .nav-book-btn {
+    padding: 10px 15px;
+    font-size: 12px;
   }
 
   .nav-book-btn svg {
@@ -268,6 +323,7 @@
     padding: 12px 25px 22px;
     background: rgba(5, 35, 25, 0.97);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     opacity: 0;
     visibility: hidden;
@@ -309,7 +365,8 @@
   }
 
   .navbar.scrolled .navbar-container {
-    min-height: 75px;
+    min-height: 75px !important;
+    padding: 0 14px;
   }
 
   .logo-image {
@@ -325,10 +382,24 @@
     font-size: 19px;
   }
 
+  .navbar.scrolled .logo-image {
+    width: 55px;
+    height: 55px;
+  }
+
+  .navbar.scrolled .logo-text {
+    font-size: 18px;
+  }
+
   .nav-book-btn {
     padding: 10px 12px;
     gap: 6px;
     font-size: 11px;
+  }
+
+  .navbar.scrolled .nav-book-btn {
+    padding: 9px 10px;
+    font-size: 10px;
   }
 
   .nav-book-btn svg {
