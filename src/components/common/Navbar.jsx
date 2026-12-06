@@ -1,10 +1,26 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { Menu, X, Compass, CalendarDays } from "lucide-react";
+import { Menu, X, CalendarDays } from "lucide-react";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Navbar scroll effect
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   const navLinks = [
     { name: "Home", path: "/", end: true },
@@ -15,7 +31,7 @@ function Navbar() {
   ];
 
   return (
-    <header className="navbar">
+    <header className={`navbar ${isScrolled ? "scrolled" : ""}`}>
       <div className="navbar-container">
 
         {/* Logo */}
@@ -25,7 +41,11 @@ function Navbar() {
           onClick={() => setMenuOpen(false)}
         >
           <span className="logo-icon">
-            <Compass size={68} strokeWidth={1.4} />
+            <img
+              src="/images/explore-bangladesh-logo.png"
+              alt="Explore Bangladesh Logo"
+              className="logo-image"
+            />
           </span>
 
           <span className="logo-text">
