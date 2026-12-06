@@ -27,8 +27,7 @@ const packages = [
     price: "৳4,500",
     rating: "4.9",
     tag: "Popular",
-    image:
-      "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900&q=85",
+    image: "/images/packages/coxsbazar-ai.jpg",
     description:
       "Enjoy the beauty of the world's longest natural sea beach.",
     features: ["Hotel Accommodation", "Breakfast Included", "Beach Tour"],
@@ -42,8 +41,7 @@ const packages = [
     price: "৳3,500",
     rating: "4.8",
     tag: "Trending",
-    image:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=85",
+    image: "/images/packages/sajek-ai.jpg",
     description:
       "Experience breathtaking hills, clouds and peaceful nature.",
     features: ["Resort Stay", "Local Transport", "Sightseeing"],
@@ -57,8 +55,7 @@ const packages = [
     price: "৳5,500",
     rating: "4.9",
     tag: "Adventure",
-    image:
-      "https://images.unsplash.com/photo-1511497584788-876760111969?w=900&q=85",
+    image: "/images/packages/sundarbans-ai.jpg",
     description:
       "Discover the world's largest mangrove forest and its wildlife.",
     features: ["Boat Journey", "Guide Service", "Meals Included"],
@@ -72,8 +69,7 @@ const packages = [
     price: "৳3,000",
     rating: "4.8",
     tag: "Nature",
-    image:
-      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900&q=85",
+    image: "/images/packages/sylhet-ai.jpg",
     description:
       "Explore beautiful tea gardens, green landscapes and waterfalls.",
     features: ["Hotel Stay", "Transport", "Sightseeing"],
@@ -87,8 +83,7 @@ const packages = [
     price: "৳5,000",
     rating: "4.9",
     tag: "Adventure",
-    image:
-      "https://images.unsplash.com/photo-1472396961693-142e6e269027?w=900&q=85",
+    image: "/images/packages/bandarban-ai.jpg",
     description:
       "Explore beautiful mountain views and unforgettable hill trails.",
     features: ["Resort Stay", "Local Guide", "Transport"],
@@ -102,8 +97,7 @@ const packages = [
     price: "৳6,500",
     rating: "4.9",
     tag: "Special",
-    image:
-      "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=900&q=85",
+    image: "/images/packages/saint-martin-ai.jpg",
     description:
       "Relax beside crystal-clear water and enjoy island life.",
     features: ["Hotel Accommodation", "Meals", "Island Tour"],
@@ -316,8 +310,8 @@ const Packages = () => {
 
         <div className="packages-why-image">
           <img
-            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000&q=85"
-            alt="Beautiful nature landscape"
+            src="/images/packages/bandarban-ai.jpg"
+            alt="Beautiful cinematic Bangladesh mountain landscape"
           />
           <div className="packages-image-caption">
             <span>EXPLORE MORE</span>
