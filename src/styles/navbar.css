@@ -20,13 +20,12 @@
 /* Scroll Effect */
 
 .navbar.scrolled {
-  background: rgba(5, 35, 25, 0.12) !important;
+  background: rgba(5, 35, 25, 0.03) !important;
 
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
 
   border-bottom: none !important;
-  isolation: isolate;
 }
 
 /* =================================
