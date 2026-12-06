@@ -7,20 +7,56 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Navbar scroll effect
+  // =================================
+  // NAVBAR SCROLL DETECTION
+  // =================================
+
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    const updateNavbar = (event) => {
+      const target = event?.target;
+
+      const scrollPosition = Math.max(
+        window.scrollY || 0,
+        window.pageYOffset || 0,
+        document.documentElement.scrollTop || 0,
+        document.body.scrollTop || 0,
+        target?.scrollTop || 0
+      );
+
+      const scrolled = scrollPosition > 50;
+
+      setIsScrolled((previous) =>
+        previous === scrolled ? previous : scrolled
+      );
     };
 
-    window.addEventListener("scroll", handleScroll);
+    // Initial scroll position
+    updateNavbar();
 
-    handleScroll();
+    // Window scroll listener
+    window.addEventListener("scroll", updateNavbar, {
+      passive: true,
+    });
+
+    // Document scroll listener
+    document.addEventListener("scroll", updateNavbar, {
+      passive: true,
+      capture: true,
+    });
+
+    // Resize listener
+    window.addEventListener("resize", updateNavbar);
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", updateNavbar);
+      document.removeEventListener("scroll", updateNavbar, true);
+      window.removeEventListener("resize", updateNavbar);
     };
   }, []);
+
+  // =================================
+  // NAVIGATION LINKS
+  // =================================
 
   const navLinks = [
     { name: "Home", path: "/", end: true },
@@ -30,15 +66,26 @@ function Navbar() {
     { name: "Contact", path: "/contact" },
   ];
 
+  // =================================
+  // CLOSE MOBILE MENU
+  // =================================
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
   return (
-    <header className={`navbar ${isScrolled ? "scrolled" : ""}`}>
+    <header
+      className={`navbar ${isScrolled ? "scrolled" : ""}`}
+    >
       <div className="navbar-container">
 
-        {/* Logo */}
+        {/* LOGO */}
+
         <Link
           to="/"
           className="navbar-logo"
-          onClick={() => setMenuOpen(false)}
+          onClick={closeMenu}
         >
           <span className="logo-icon">
             <img
@@ -54,14 +101,17 @@ function Navbar() {
           </span>
         </Link>
 
-        {/* Navigation */}
-        <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
+        {/* NAVIGATION */}
+
+        <nav
+          className={`nav-links ${menuOpen ? "active" : ""}`}
+        >
           {navLinks.map((link) => (
             <NavLink
               key={link.name}
               to={link.path}
               end={link.end}
-              onClick={() => setMenuOpen(false)}
+              onClick={closeMenu}
               className={({ isActive }) =>
                 isActive ? "active-link" : ""
               }
@@ -71,24 +121,31 @@ function Navbar() {
           ))}
         </nav>
 
-        {/* Booking Button */}
+        {/* BOOKING BUTTON */}
+
         <Link
           to="/booking"
           className="nav-book-btn"
-          onClick={() => setMenuOpen(false)}
+          onClick={closeMenu}
         >
           <CalendarDays size={24} />
           <span>Book a Trip</span>
         </Link>
 
-        {/* Mobile Toggle */}
+        {/* MOBILE MENU BUTTON */}
+
         <button
+          type="button"
           className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((previous) => !previous)}
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
         >
-          {menuOpen ? <X size={27} /> : <Menu size={27} />}
+          {menuOpen ? (
+            <X size={27} />
+          ) : (
+            <Menu size={27} />
+          )}
         </button>
 
       </div>
