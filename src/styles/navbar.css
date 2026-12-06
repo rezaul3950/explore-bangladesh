@@ -4,13 +4,13 @@
 ================================= */
 
 .navbar {
-  position: fixed;
+  position: fixed !important;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
 
-  background: transparent;
+  background: transparent !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 
   transition: background 0.35s ease,
@@ -20,7 +20,7 @@
 /* Scroll Effect */
 
 .navbar.scrolled {
-  background: rgba(5, 35, 25, 0.15);
+  background: rgba(5, 35, 25, 0.15) !important;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -45,7 +45,7 @@
   transition: min-height 0.35s ease;
 }
 
-/* Scroll করলে শুধু Navbar Height কমবে */
+/* Scroll Height */
 
 .navbar.scrolled .navbar-container {
   min-height: 85px;
