@@ -2,6 +2,7 @@
 import Hero from "../components/home/Hero";
 import FeaturedDestinations from "../components/home/FeaturedDestinations";
 import TourPackagesSection from "../components/packages/TourPackagesSection";
+import HomeGallery from "../components/home/HomeGallery";
 
 function Home() {
   return (
@@ -15,6 +16,8 @@ function Home() {
       <FeaturedDestinations />
 
       <TourPackagesSection />
+
+      <HomeGallery />
     </main>
   );
 }
