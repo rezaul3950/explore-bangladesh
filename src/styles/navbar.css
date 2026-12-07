@@ -1,0 +1,612 @@
+
+/* =================================
+   PREMIUM TRANSPARENT NAVBAR
+================================= */
+
+.navbar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background: transparent !important;
+  border-bottom: none !important;
+
+  isolation: isolate;
+  overflow: visible;
+
+  transition: background 0.35s ease;
+}
+
+/* GLASS EFFECT LAYER */
+
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: rgba(5, 35, 25, 0.03);
+
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+
+  opacity: 0;
+
+  transition:
+    opacity 0.35s ease,
+    backdrop-filter 0.35s ease,
+    -webkit-backdrop-filter 0.35s ease;
+
+  pointer-events: none;
+}
+
+/* SCROLLED GLASS NAVBAR */
+
+.navbar.scrolled::before {
+  background: rgba(5, 35, 25, 0.08);
+
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+
+  opacity: 1;
+}
+
+.navbar.scrolled {
+  background: transparent !important;
+  border-bottom: none !important;
+}
+
+/* =================================
+   NAVBAR CONTAINER
+================================= */
+
+.navbar-container {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1550px;
+  min-height: 120px;
+  margin: auto;
+  padding: 0 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+
+  transition:
+    min-height 0.35s ease,
+    padding 0.35s ease;
+}
+
+/* SCROLL HEIGHT */
+
+.navbar.scrolled .navbar-container {
+  min-height: 75px !important;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* =================================
+   LOGO
+================================= */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+
+  color: #ffffff;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-image {
+  width: 110px;
+  height: 110px;
+
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+
+  transition:
+    width 0.35s ease,
+    height 0.35s ease;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+
+  font-family: 'Playfair Display', serif;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.7px;
+
+  transition: font-size 0.35s ease;
+}
+
+.logo-text span {
+  color: #ffffff;
+}
+
+.logo-text strong {
+  color: #f2bd45;
+  font-weight: 700;
+}
+
+/* =================================
+   SCROLLED LOGO
+================================= */
+
+.navbar.scrolled .logo-image {
+  width: 75px;
+  height: 75px;
+}
+
+.navbar.scrolled .logo-text {
+  font-size: 27px;
+}
+
+/* =================================
+   NAVIGATION LINKS
+================================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+}
+
+.nav-links a {
+  position: relative;
+
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 12px 0;
+  white-space: nowrap;
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    font-size 0.35s ease,
+    padding 0.35s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+
+  width: 0;
+  height: 3px;
+
+  background: #f2bd45;
+  border-radius: 5px;
+
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active-link {
+  color: #f2bd45;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active-link::after {
+  width: 100%;
+}
+
+/* SCROLLED NAVIGATION */
+
+.navbar.scrolled .nav-links a {
+  padding: 9px 0;
+  font-size: 16px;
+}
+
+/* ==========================================
+   PREMIUM BOOK A TRIP BUTTON
+========================================== */
+
+.nav-book-btn {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  padding: 15px 27px;
+
+  border: 1px solid rgba(242, 189, 69, 0.55);
+  border-radius: 50px;
+
+  background: linear-gradient(
+    135deg,
+    #0b4935,
+    #063323
+  );
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+
+  white-space: nowrap;
+  text-decoration: none;
+
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* BUTTON SHINE EFFECT */
+
+.nav-book-btn::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: -120%;
+
+  width: 70%;
+  height: 100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+
+  transform: skewX(-25deg);
+
+  transition: left 0.65s ease;
+
+  z-index: -1;
+}
+
+.nav-book-btn:hover::before {
+  left: 150%;
+}
+
+/* BUTTON ICON */
+
+.nav-book-btn svg {
+  width: 19px;
+  height: 19px;
+
+  color: #f2bd45;
+
+  stroke-width: 2.2;
+
+  flex-shrink: 0;
+
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease;
+}
+
+/* BUTTON HOVER */
+
+.nav-book-btn:hover {
+  background: linear-gradient(
+    135deg,
+    #d5a94f,
+    #b88937
+  );
+
+  color: #092e22;
+
+  border-color: #f2bd45;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 28px rgba(189, 145, 64, 0.32),
+    0 0 0 4px rgba(242, 189, 69, 0.10);
+}
+
+.nav-book-btn:hover svg {
+  color: #092e22;
+  transform: rotate(-10deg) scale(1.08);
+}
+
+/* BUTTON ACTIVE */
+
+.nav-book-btn:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.nav-book-btn:focus-visible {
+  outline: 3px solid #f2bd45;
+  outline-offset: 4px;
+}
+
+/* SCROLLED BUTTON */
+
+.navbar.scrolled .nav-book-btn {
+  padding: 12px 23px;
+  font-size: 14px;
+}
+
+/* =================================
+   MOBILE MENU BUTTON
+================================= */
+
+.menu-toggle {
+  display: none;
+
+  border: none;
+  background: transparent;
+  color: #ffffff;
+
+  cursor: pointer;
+}
+
+/* =================================
+   LAPTOP RESPONSIVE
+================================= */
+
+@media (max-width: 1250px) {
+
+  .navbar-container {
+    padding: 0 35px;
+    gap: 22px;
+  }
+
+  .logo-image {
+    width: 90px;
+    height: 90px;
+  }
+
+  .logo-text {
+    font-size: 26px;
+  }
+
+  .nav-links {
+    gap: 27px;
+  }
+
+  .nav-links a {
+    font-size: 15px;
+  }
+
+  .nav-book-btn {
+    padding: 13px 21px;
+    font-size: 14px;
+  }
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 850px) {
+
+  .navbar-container {
+    min-height: 85px;
+    padding: 0 22px;
+    gap: 15px;
+  }
+
+  .navbar.scrolled .navbar-container {
+    min-height: 75px !important;
+    padding: 0 22px;
+  }
+
+  .logo-image {
+    width: 75px;
+    height: 75px;
+  }
+
+  .logo-text {
+    font-size: 23px;
+  }
+
+  .navbar.scrolled .logo-image {
+    width: 65px;
+    height: 65px;
+  }
+
+  .navbar.scrolled .logo-text {
+    font-size: 21px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .nav-book-btn {
+    margin-left: auto;
+    padding: 12px 17px;
+    font-size: 13px;
+  }
+
+  .navbar.scrolled .nav-book-btn {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+
+  .nav-book-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 85px;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    padding: 12px 25px 22px;
+
+    background: rgba(5, 35, 25, 0.97);
+
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+
+    transition: all 0.3s ease;
+  }
+
+  .nav-links.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 15px 5px;
+    font-size: 16px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .nav-links a.active-link {
+    color: #f2bd45;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+
+  .navbar-container {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .navbar.scrolled .navbar-container {
+    min-height: 75px !important;
+    padding: 0 14px;
+  }
+
+  .logo-image {
+    width: 65px;
+    height: 65px;
+  }
+
+  .navbar-logo {
+    gap: 8px;
+  }
+
+  .logo-text {
+    font-size: 19px;
+  }
+
+  .navbar.scrolled .logo-image {
+    width: 55px;
+    height: 55px;
+  }
+
+  .navbar.scrolled .logo-text {
+    font-size: 18px;
+  }
+
+  .nav-book-btn {
+    padding: 8px 10px;
+    gap: 5px;
+    font-size: 10px;
+    border-radius: 30px;
+  }
+
+  .navbar.scrolled .nav-book-btn {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+
+  .nav-book-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .menu-toggle svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+/* =================================
+   VERY SMALL MOBILE
+================================= */
+
+@media (max-width: 360px) {
+
+  .navbar-container {
+    gap: 7px;
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .navbar.scrolled .navbar-container {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .nav-book-btn {
+    padding: 7px 8px;
+    gap: 4px;
+    font-size: 9px;
+  }
+
+  .nav-book-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .navbar.scrolled .nav-book-btn {
+    padding: 6px 7px;
+    font-size: 8px;
+  }
+}
