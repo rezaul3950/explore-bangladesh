@@ -702,3 +702,34 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* =========================================
+   GALLERY HERO - MOBILE IMAGE FIX
+   Desktop design remains unchanged
+========================================= */
+
+@media (max-width: 650px) {
+  .gallery-page .gallery-hero {
+    height: 520px !important;
+    min-height: 520px !important;
+    max-height: 520px !important;
+
+    background-size: cover !important;
+    background-position: 65% center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  .gallery-page .gallery-hero-content {
+    padding-top: 40px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .gallery-page .gallery-hero {
+    height: 480px !important;
+    min-height: 480px !important;
+    max-height: 480px !important;
+
+    background-position: 68% center !important;
+  }
+}
