@@ -13,7 +13,7 @@ import "../../styles/home-contact.css";
 
 function HomeContactSection() {
   return (
-    <section className="home-contact">
+    <section className="home-contact" id="contact">
       {/* Background */}
       <div className="home-contact-background" />
       <div className="home-contact-shade" />

@@ -38,9 +38,10 @@ const photos = [
 
 function HomeGallery() {
   return (
-    <section className="home-gallery-section">
+    <section className="home-gallery-section" id="gallery">
       <div className="home-gallery-container">
 
+        {/* Gallery Heading */}
         <div className="home-gallery-heading">
           <span className="home-gallery-eyebrow">
             TRAVEL MEMORIES
@@ -56,6 +57,7 @@ function HomeGallery() {
           </p>
         </div>
 
+        {/* Gallery Images */}
         <div className="home-gallery-grid">
           {photos.map((photo) => (
             <Link
@@ -81,6 +83,7 @@ function HomeGallery() {
           ))}
         </div>
 
+        {/* View All Button */}
         <div className="home-gallery-footer">
           <Link
             to="/gallery"

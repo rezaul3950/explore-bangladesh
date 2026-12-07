@@ -98,7 +98,7 @@ function TourPackagesSection() {
   return (
     <section
       className="packages-list-section home-packages-section"
-      id="all-packages"
+      id="packages"
     >
       <div className="packages-list-heading">
         <div>

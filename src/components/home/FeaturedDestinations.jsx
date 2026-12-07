@@ -43,7 +43,7 @@ const places = [
 
 function FeaturedDestinations() {
   return (
-    <section className="featured-section">
+    <section className="featured-section" id="destinations">
       <div className="featured-container">
 
         {/* Section Heading */}
