@@ -175,7 +175,7 @@
 .hero-search-wrapper {
   position: relative;
   z-index: 2;
-  max-width: 680px;
+  max-width: 550px;
   margin-top: 22px;
 }
 
@@ -183,8 +183,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
-  padding: 10px 11px 10px 19px;
+  gap: 10px;
+  padding: 7px 9px 7px 15px;
   background: rgba(8, 39, 29, 0.38);
   -webkit-backdrop-filter: blur(8px) saturate(140%);
   backdrop-filter: blur(8px) saturate(140%);
@@ -261,7 +261,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 21px;
+  padding: 10px 17px;
   border: none;
   border-radius: 11px;
   background: linear-gradient(135deg, #f7d477, #e6ad3c);

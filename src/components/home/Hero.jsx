@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Search,
   MapPin,
@@ -61,16 +61,21 @@ const itemVariants = {
 
 function Hero() {
   const [destination, setDestination] = useState("");
+  const navigate = useNavigate();
 
+  // Working Destination Search
   const handleSearch = (e) => {
     e.preventDefault();
 
-    if (!destination.trim()) {
-      alert("Please enter a destination name!");
+    const searchValue = destination.trim();
+
+    if (!searchValue) {
       return;
     }
 
-    alert(`You searched for: ${destination}`);
+    navigate(
+      `/destinations?search=${encodeURIComponent(searchValue)}`
+    );
   };
 
   return (

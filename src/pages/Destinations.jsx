@@ -123,9 +123,26 @@ const categories = [
 function Destinations() {
   const location = useLocation();
 
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(() => {
+    return (
+      new URLSearchParams(window.location.search).get("search") || ""
+    );
+  });
+
   const [activeCategory, setActiveCategory] = useState("All Places");
   const [selectedDestination, setSelectedDestination] = useState(null);
+
+  // =================================
+  // HOME PAGE SEARCH INTEGRATION
+  // =================================
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const searchValue = params.get("search") || "";
+
+    setSearch(searchValue);
+    setActiveCategory("All Places");
+  }, [location.search]);
 
   // =================================
   // FOOTER DESTINATION NAVIGATION
@@ -154,7 +171,6 @@ function Destinations() {
         return;
       }
 
-      // Retry while destination cards are rendering
       attempts += 1;
 
       if (attempts < 20) {
@@ -162,7 +178,6 @@ function Destinations() {
       }
     };
 
-    // Wait for filters and cards to update
     timer = setTimeout(scrollToDestination, 300);
 
     return () => clearTimeout(timer);
@@ -173,10 +188,21 @@ function Destinations() {
   // =================================
 
   const filteredDestinations = useMemo(() => {
+    const searchTerm = search.trim().toLowerCase();
+
     return destinations.filter((destination) => {
+      const searchableText = [
+        destination.name,
+        destination.location,
+        destination.category,
+        destination.description,
+        ...destination.highlights,
+      ]
+        .join(" ")
+        .toLowerCase();
+
       const matchesSearch =
-        destination.name.toLowerCase().includes(search.toLowerCase()) ||
-        destination.location.toLowerCase().includes(search.toLowerCase());
+        !searchTerm || searchableText.includes(searchTerm);
 
       const matchesCategory =
         activeCategory === "All Places" ||
@@ -185,6 +211,22 @@ function Destinations() {
       return matchesSearch && matchesCategory;
     });
   }, [search, activeCategory]);
+
+  // =================================
+  // CLEAR SEARCH
+  // =================================
+
+  const handleClearSearch = () => {
+    setSearch("");
+
+    if (location.search) {
+      window.history.replaceState({}, "", location.pathname + location.hash);
+    }
+  };
+
+  // =================================
+  // RENDER
+  // =================================
 
   return (
     <main className="destinations-page">
@@ -294,8 +336,9 @@ function Destinations() {
 
             {search && (
               <button
+                type="button"
                 className="clear-search"
-                onClick={() => setSearch("")}
+                onClick={handleClearSearch}
                 aria-label="Clear search"
               >
                 <X size={17} />
@@ -318,6 +361,7 @@ function Destinations() {
 
             return (
               <button
+                type="button"
                 key={category.name}
                 className={
                   activeCategory === category.name
@@ -392,6 +436,7 @@ function Destinations() {
                     </span>
 
                     <button
+                      type="button"
                       className="destination-details-btn"
                       onClick={() =>
                         setSelectedDestination(destination)
@@ -421,9 +466,11 @@ function Destinations() {
             </p>
 
             <button
+              type="button"
               onClick={() => {
                 setSearch("");
                 setActiveCategory("All Places");
+                window.history.replaceState({}, "", location.pathname);
               }}
             >
               Show All Destinations
@@ -455,6 +502,7 @@ function Destinations() {
             >
 
               <button
+                type="button"
                 className="destination-modal-close"
                 onClick={() => setSelectedDestination(null)}
                 aria-label="Close details"
@@ -521,6 +569,7 @@ function Destinations() {
                 </div>
 
                 <button
+                  type="button"
                   className="modal-done-btn"
                   onClick={() => setSelectedDestination(null)}
                 >
