@@ -1,4 +1,4 @@
-
+﻿
 /* ==========================================
    EXPLORE BANGLADESH
    PREMIUM HOME CONTACT SECTION
@@ -27,7 +27,7 @@
   inset: 0;
   z-index: -3;
 
-  background-image: url("/images/contact/contact-hero.png");
+  background-image: url("/images/gallery/gallery-hero.png");
   background-size: cover;
   background-position: center 55%;
   background-repeat: no-repeat;
@@ -640,3 +640,4 @@
     transition: none !important;
   }
 }
+
