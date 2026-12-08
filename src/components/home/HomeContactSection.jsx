@@ -92,10 +92,14 @@ function HomeContactSection() {
             </div>
 
             <div className="home-contact-visual-center">
-              <div className="home-contact-orbit">
-                <div className="home-contact-orbit-inner">
-                  <Compass size={42} strokeWidth={1.2} />
-                </div>
+
+              {/* Explore Bangladesh Logo */}
+              <div className="home-contact-logo-wrapper">
+                <img
+                  src="/images/explore-bangladesh-logo.png"
+                  alt="Explore Bangladesh Logo"
+                  className="home-contact-logo"
+                />
               </div>
 
               <span className="home-contact-discover">

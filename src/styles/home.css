@@ -885,3 +885,44 @@
     transition: none;
   }
 }
+
+
+/
+/* =====================================
+   EXPLORE BANGLADESH LOGO
+===================================== */
+.home-contact-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 45px;
+  margin-bottom: 24px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.home-contact-logo {
+  width: 165px;
+  height: 165px;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+  transform: translateY(25px);
+}
+
+.home-contact-visual-center {
+  transform: translateY(-35px);
+}
+
+@media (max-width: 576px) {
+  .home-contact-logo {
+    width: 110px;
+    height: 110px;
+  }
+}
