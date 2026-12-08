@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { NavLink, Link, useLocation } from "react-router-dom";
+import { NavLink, Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, CalendarDays } from "lucide-react";
 
 import BookingModal from "./BookingModal";
@@ -12,6 +12,7 @@ function Navbar() {
   const [bookingOpen, setBookingOpen] = useState(false);
 
   const location = useLocation();
+  const navigate = useNavigate();
   const isHomePage = location.pathname === "/";
 
   // NAVBAR SCROLL DETECTION
@@ -115,6 +116,22 @@ function Navbar() {
     setMenuOpen(false);
   };
 
+  // HOME NAVIGATION FIX
+  const handleHomeClick = (event) => {
+    closeMenu();
+
+    if (location.pathname === "/") {
+      event.preventDefault();
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+
+      setScrollActivePath("/");
+    }
+  };
+
   const openBooking = () => {
     closeMenu();
     setBookingOpen(true);
@@ -133,7 +150,20 @@ function Navbar() {
           <Link
             to="/"
             className="navbar-logo"
-            onClick={closeMenu}
+            onClick={(event) => {
+              closeMenu();
+
+              if (location.pathname === "/") {
+                event.preventDefault();
+
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                });
+
+                setScrollActivePath("/");
+              }
+            }}
           >
             <span className="logo-icon">
               <img
@@ -161,7 +191,13 @@ function Navbar() {
                   key={link.name}
                   to={link.path}
                   end={link.end}
-                  onClick={closeMenu}
+                  onClick={(event) => {
+                    if (link.path === "/") {
+                      handleHomeClick(event);
+                    } else {
+                      closeMenu();
+                    }
+                  }}
                   className={isActive ? "active-link" : ""}
                 >
                   {link.name}
